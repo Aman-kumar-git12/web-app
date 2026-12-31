@@ -69,4 +69,22 @@ describe('BreadcrumbComponent accessible names', () => {
     expect(ariaLabel('ol.breadcrumb-trail')).toBe('Migas de pan');
     expect(ariaLabel('a.breadcrumb-link--home')).toBe('Inicio');
   });
+
+  it('shows the page without a title when the route has no breadcrumbs', () => {
+    fixture = TestBed.createComponent(BreadcrumbComponent);
+    fixture.componentInstance.breadcrumbs = [];
+
+    expect(() => fixture.detectChanges()).not.toThrow();
+    expect(fixture.nativeElement.querySelector('.breadcrumb-title').textContent.trim()).toBe('');
+    expect(fixture.nativeElement.querySelector('ol.breadcrumb-trail')).toBeNull();
+  });
+
+  it('shows only the title when the route has one breadcrumb', () => {
+    fixture = TestBed.createComponent(BreadcrumbComponent);
+    fixture.componentInstance.breadcrumbs = [{ label: 'Clients', url: '/clients', queryParams: {} }];
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.querySelector('.breadcrumb-title').textContent.trim()).toBe('Clients');
+    expect(fixture.nativeElement.querySelector('ol.breadcrumb-trail')).toBeNull();
+  });
 });
